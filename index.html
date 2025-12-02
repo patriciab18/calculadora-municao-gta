@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabela de Kardex</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ccc; }
+        th, td { padding: 10px; text-align: center; }
+        th { background-color: #007BFF; color: white; }
+        .buttons { text-align: center; margin: 20px 0; }
+        button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; }
+        .btn-primary { background-color: #007BFF; color: white; border: none; }
+        .btn-secondary { background-color: #6c757d; color: white; border: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Tabela de Kardex</h1>
+
+    <div class="buttons">
+        <button class="btn-primary" onclick="exportToExcel()">Exportar para Excel</button>
+        <button class="btn-secondary" onclick="window.print()">Imprimir</button>
+    </div>
+
+    <table id="kardexTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Data</th>
+                <th>Fornecedor</th>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Tipo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>2025-01-01</td><td>Fornec A</td><td>Alumínio</td><td>500</td><td>Entrada</td></tr>
+            <tr><td>2</td><td>2025-01-02</td><td>Fornec B</td><td>Cobre</td><td>300</td><td>Saída</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+function exportToExcel() {
+    const table = document.getElementById("kardexTable").outerHTML;
+    const blob = new Blob([table], { type: "application/vnd.ms-excel" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "kardex.xls";
+    a.click();
+}
+</script>
+
+</body>
+</html>
